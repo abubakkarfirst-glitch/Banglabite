@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kitchen Dashboard — BANGLAbite</title>
+  <meta name="description" content="BANGLAbite kitchen order management — live incoming orders by preparation stage.">
+  <meta name="theme-color" content="#0a0b0a">
+  <link rel="icon" href="assets/logo33.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=112">
+  <style>
+    body { background-color: var(--ivory); color: var(--ink-soft); }
+    .kds-wrap { padding: 30px 22px 40px; max-width: 1320px; margin: 0 auto; }
+    .kds-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between; margin-bottom: 6px; }
+    .kds-brand { display: flex; align-items: center; gap: 14px; }
+    .kds-brand img { height: 52px; width: auto; }
+    .kds-head h1 { font-family: var(--font-serif); font-size: clamp(26px, 4vw, 36px); margin: 0; color: var(--ink-soft); font-weight: 500; }
+    .kds-head-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .kds-sub { color: var(--ink-dim); font-size: 14px; margin: 0 0 20px; }
+    .kds-live { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #177245; background: rgba(46,160,90,0.12); border: 1px solid rgba(46,160,90,0.4); border-radius: 999px; padding: 5px 12px; }
+    .kds-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2e9e5b; animation: kdsPulse 1.6s ease-in-out infinite; }
+    @keyframes kdsPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .kds-gate { max-width: 520px; margin: 60px auto; text-align: center; background: var(--paper); border: 1px solid var(--line-light); border-radius: var(--radius-lg); padding: 34px 28px; box-shadow: 0 12px 32px rgba(23,20,16,0.08); }
+    .kds-gate h1 { font-family: var(--font-serif); font-size: 30px; margin: 0 0 10px; color: var(--ink-soft); }
+    .kds-gate p { color: var(--ink-dim); line-height: 1.6; margin: 0 0 20px; }
+    .kds-board { display: grid; grid-template-columns: repeat(3, minmax(280px, 1fr)); gap: 18px; align-items: start; }
+    @media (max-width: 980px) { .kds-board { grid-template-columns: 1fr; } }
+    .kds-col { background: #ffffff; border: 1px solid var(--line-light); border-top: 6px solid #c9c2b4; border-radius: var(--radius-lg); padding: 16px; box-shadow: 0 10px 26px rgba(23,20,16,0.06); min-height: 180px; }
+    .kds-col.c0 { border-top-color: #e07a2f; } .kds-col.c1 { border-top-color: #2f7de1; } .kds-col.c2 { border-top-color: #2e9e5b; }
+    .kds-col h2 { font-family: var(--font-serif); font-size: 20px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; color: var(--ink-soft); }
+    .kds-count { font-family: var(--font-sans); font-size: 12px; font-weight: 700; background: rgba(169,130,75,0.14); color: var(--gold-deep); border: 1px solid rgba(169,130,75,0.4); border-radius: 999px; padding: 3px 11px; }
+    .kds-empty { color: var(--ink-dim); font-size: 13.5px; text-align: center; padding: 26px 10px; }
+    .kds-card { border: 1px solid var(--line-light); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: linear-gradient(170deg, #ffffff, #fdf9f1); box-shadow: 0 6px 16px rgba(23,20,16,0.05); }
+    .kds-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .kds-code { font-weight: 800; font-size: 15px; color: var(--ink-soft); }
+    .kds-when { font-size: 12px; color: var(--ink-dim); }
+    .kds-elapsed { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #177245; background: rgba(46,160,90,0.1); border-radius: 999px; padding: 3px 10px; }
+    .kds-elapsed.warn { color: #b3261e; background: rgba(179,38,30,0.1); }
+    .kds-items { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--line-light); }
+    .kds-items li { padding: 5px 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+    .kds-variant { display: block; font-size: 12.5px; font-weight: 600; color: var(--gold-deep); }
+    .kds-instr { margin-top: 10px; background: #fff6e3; border: 1px solid #ecd9a8; border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.5; color: #6d5410; }
+    .kds-instr b { color: #8a6d1f; }
+    .kds-progress { height: 9px; border-radius: 999px; background: rgba(23,20,16,0.08); overflow: hidden; margin-top: 12px; }
+    .kds-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e8a33d, #2e9e5b); transition: width 0.4s ease; }
+    .kds-stage-note { font-size: 12px; color: var(--ink-dim); margin-top: 6px; }
+    .kds-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .kds-btn { border: none; cursor: pointer; border-radius: 999px; padding: 10px 18px; font-family: var(--font-sans); font-size: 13.5px; font-weight: 700; }
+    .kds-btn.primary { background: linear-gradient(120deg, #FF2B20, #D60E14); color: #fff; box-shadow: 0 8px 18px rgba(227,30,36,0.25); }
+    .kds-btn.primary:hover { filter: brightness(1.06); }
+    .kds-btn.ghost { background: transparent; border: 1px solid #d8cbb0; color: var(--ink-dim); }
+    .kds-btn:disabled { opacity: 0.55; cursor: wait; }
+    .kds-ready-badge { display: inline-block; font-size: 12.5px; font-weight: 800; color: #177245; background: rgba(46,160,90,0.12); border: 1px solid rgba(46,160,90,0.4); border-radius: 999px; padding: 7px 14px; }
+    .kds-status-line { min-height: 22px; font-size: 13.5px; color: var(--ink-dim); margin-top: 12px; }
+    .kds-status-line.bad { color: #b3261e; font-weight: 600; }
+    .kds-status-line.ok { color: #177245; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="kds-wrap">
+    <div class="kds-gate" id="kdsGate" style="display:none;">
+      <h1>Kitchen Dashboard</h1>
+      <p>Sign in with your kitchen staff account to see live incoming orders.</p>
+      <button type="button" class="btn primary" id="kdsSignInBtn">Sign In</button>
+    </div>
+
+    <div class="kds-gate" id="kdsDenied" style="display:none;">
+      <h1>Kitchen staff only</h1>
+      <p>Sorry <span id="kdsDeniedName"></span> — this account is not authorised for the kitchen dashboard. Please sign in with a kitchen staff or admin account.</p>
+      <button type="button" class="btn" id="kdsSignOutBtn">Sign Out</button>
+    </div>
+
+    <div id="kdsDash" style="display:none;">
+      <div class="kds-head">
+        <div class="kds-brand">
+          <img src="assets/logo33.png" alt="BanglaBite">
+          <h1>Kitchen Dashboard</h1>
+        </div>
+        <div class="kds-head-actions">
+          <span class="kds-live" id="kdsLiveBadge">Live</span>
+          <button type="button" class="btn" id="kdsRefreshBtn">Refresh</button>
+          <a class="btn" href="admin.html">Admin Dashboard</a>
+          <button type="button" class="btn" id="kdsDashSignOut">Sign Out</button>
+        </div>
+      </div>
+      <p class="kds-sub">Incoming orders by preparation stage — updates appear live without refreshing. Customer names, phone numbers and addresses are intentionally not shown here.</p>
+
+      <div class="kds-board" id="kdsBoard">
+        <section class="kds-col c0" aria-label="New orders">
+          <h2>New Orders <span class="kds-count" id="kdsCount0">0</span></h2>
+          <div id="kdsCol0"></div>
+        </section>
+        <section class="kds-col c1" aria-label="Preparing">
+          <h2>Preparing <span class="kds-count" id="kdsCount1">0</span></h2>
+          <div id="kdsCol1"></div>
+        </section>
+        <section class="kds-col c2" aria-label="Ready for delivery">
+          <h2>Ready for Delivery <span class="kds-count" id="kdsCount2">0</span></h2>
+          <div id="kdsCol2"></div>
+        </section>
+      </div>
+      <div class="kds-status-line" id="kdsStatusLine" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=27"></script>
+  <script src="js/insforge.bundle.js?v=27"></script>
+  <script src="js/api.js?v=45"></script>
+  <script src="js/auth-cart.js?v=43"></script>
+  <script src="js/kitchen.js?v=2"></script>
+</body>
+</html>

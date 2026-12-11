@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your email — BANGLAbite</title>
+  <meta name="description" content="Confirm your BANGLAbite account by entering the 6-digit code we emailed you. Once verified you can order and chat with Rumi.">
+  <meta name="theme-color" content="#0a0b0a">
+  <link rel="canonical" href="https://banglabite.example/verify.html">
+  <link rel="icon" href="assets/logo33.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BANGLAbite">
+  <meta property="og:title" content="Verify your email — BANGLAbite">
+  <meta property="og:description" content="Enter the 6-digit code we emailed you to finish creating your BANGLAbite account.">
+  <meta property="og:url" content="https://banglabite.example/verify.html">
+  <meta property="og:image" content="https://banglabite.example/assets/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=112">
+  <style>
+    .verify-wrap { display: grid; place-items: center; padding: 72px 20px 40px; }
+    .verify-card { width: min(460px, calc(100vw - 32px)); }
+    .verify-step { display: none; }
+    .verify-step.active { display: block; }
+    .verify-eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .verify-note { font-size: 14px; color: var(--cream-dim); margin: 0 0 20px; line-height: 1.55; }
+    .verify-mail { color: var(--cream); font-weight: 500; }
+    .otp-row { display: flex; gap: 8px; margin: 20px 0 6px; }
+    .otp-in {
+      flex: 1; min-width: 0; text-align: center;
+      background: rgba(10, 11, 10, 0.6); border: 1px solid var(--border);
+      color: var(--cream); font-family: var(--font-sans); font-size: 22px;
+      padding: 12px 0; border-radius: var(--radius-sm); outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .otp-in:focus { border-color: var(--accent); }
+    .otp-in.bad { border-color: #e05555; }
+    .verify-hint { font-size: 13px; color: var(--cream-dim); margin: 10px 0 16px; line-height: 1.5; }
+    .verify-link { color: var(--accent); text-decoration: underline; background: none; border: none; cursor: pointer; font-size: 13px; padding: 0; }
+    .verify-link:hover { color: #fff; }
+    .verify-link:disabled { opacity: 0.5; cursor: default; }
+    .verify-success { text-align: center; padding: 12px 0 4px; }
+    .verify-tick { width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; }
+    .verify-tick svg { width: 28px; height: 28px; stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .verify-cta { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="logo"><img class="logo33-lockup" src="assets/logo33.png" alt="BanglaBite — Authentic Bengali Cuisine"><span class="logo-word">BANGLA<span class="logo-word-red">BITE</span></span></a>
+    <div class="nav-card">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <button class="nav-close" id="navClose" type="button" aria-label="Close menu"><span aria-hidden="true">&times;</span></button>
+        <a href="index.html">Home</a>
+        <a href="menu.html#menu-search">Menu</a>
+        <a href="about.html#about-story">About</a>
+        <a href="reviews.html#reviewForm">Reviews</a>
+        <a href="orders.html#ordersList">Track Orders</a>
+      </div>
+      <button class="icon-btn" id="navUserBtn" aria-label="Sign in">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M16 6a4 4 0 0 0-8 0H5l-1 15h16l-1-15h-3zm-6 0a2 2 0 0 1 4 0h-4z"/></svg>
+        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="verify-wrap">
+
+    <div class="auth-panel verify-card" style="transform:none;box-shadow:0 24px 64px rgba(0,0,0,0.45);">
+
+      <h2 class="auth-title" id="vtTitle">Verify your email</h2>
+
+      <!-- Step 1: ask for the email address -->
+      <section class="verify-step" id="vStepEmail">
+        <p class="verify-note">We'll email you a 6-digit verification code. Enter the address you used to sign up so we know where to send it.</p>
+        <div class="auth-field">
+          <label class="auth-label" for="vEmailIn">Email address</label>
+          <input type="email" id="vEmailIn" maxlength="254" placeholder="you@email.com" autocomplete="email">
+        </div>
+        <div class="auth-error" id="vErrorEmail"></div>
+        <button type="button" class="btn primary auth-submit" id="vSendBtn">Send Code</button>
+      </section>
+
+      <!-- Step 2: enter the code -->
+      <section class="verify-step" id="vStepCode">
+        <div class="verify-eyebrow">Verification code</div>
+        <p class="verify-note">We sent a 6-digit code to <span class="verify-mail" id="vMailShow"></span>. Enter it below.</p>
+        <div class="otp-row" id="vOtpRow">
+          <input class="otp-in" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+          <input class="otp-in" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input class="otp-in" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input class="otp-in" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input class="otp-in" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input class="otp-in" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+        <div class="auth-error" id="vErrorCode"></div>
+        <button type="button" class="btn primary auth-submit" id="vVerifyBtn">Verify &amp; Continue</button>
+        <p class="verify-hint">Didn't get it? <button type="button" class="verify-link" id="vResendBtn">Resend code</button> <span id="vCountdown"></span></p>
+        <p class="verify-hint">Wrong email address? <button type="button" class="verify-link" id="vWrongBtn">Use a different email</button></p>
+        <p class="verify-hint">It can take a minute to arrive — check your inbox and spam folder. Still stuck? <span class="verify-mail" id="vMailContact" style="font-weight:400;"></span></p>
+      </section>
+
+      <!-- Step 3: success -->
+      <section class="verify-step" id="vStepDone">
+        <div class="verify-success">
+          <div class="verify-tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <p class="verify-note" id="vDoneText">Your email is verified. Welcome to BANGLAbite!</p>
+          <div class="verify-cta">
+            <a class="btn primary" href="menu.html">Browse the Menu</a>
+            <a class="btn" href="orders.html">My Orders</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="footer demo-footer">
+    <div class="demo-foot-grid">
+      <div class="demo-foot-col">
+        <div class="demo-foot-brand demo-foot-brand11"><img class="logo33-foot" src="assets/logo33.png" alt="BanglaBite — Authentic Bengali Cuisine"></div>
+        <p>Home-cooked Bengali food, cooked by neighborhood home chefs and delivered fresh to your door in Dhaka.</p>
+        <div class="demo-foot-socials">
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.6 22H3.4l7.3-8.3L2.7 2H9l4.4 5.9L18.9 2zm-1.1 18h1.7L7.9 3.7H6L17.8 20z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V14h2.7v8h3.2z"/></svg></a>
+    </div>
+      </div>
+      <div class="demo-foot-col">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Our Menu</a>
+        <a href="about.html">About Us</a>
+        <a href="orders.html#ordersList">Track Orders</a>
+      </div>
+      <div class="demo-foot-col">
+        <h3>Contact Us</h3>
+        <p>Dhaka, Bangladesh</p>
+        <p>+880 1789-703668</p>
+        <p>Inside Dhaka delivery ৳ 100</p>
+        <p>Outside Dhaka delivery ৳ 200</p>
+        <p>Delivery in 45–60 minutes</p>
+      </div>
+    </div>
+    <div class="demo-foot-bottom">© 2026 BANGLAbite. All rights reserved. · <a href="admin.html">Staff</a></div>
+  </footer>
+
+  <script src="js/config.js?v=27"></script>
+  <script src="js/insforge.bundle.js?v=27"></script>
+  <script src="js/api.js?v=45"></script>
+  <script src="js/chatbot.js?v=39"></script>
+  <script src="js/main.js?v=30"></script>
+  <script src="js/auth-cart.js?v=43"></script>
+  <script>
+    (function () {
+      "use strict";
+      /* ---- state ---- */
+      var email = "";
+      var timerId = null;
+      var remaining = 0;
+      var api = window.QitchenApi;
+
+      var title = document.getElementById("vtTitle");
+      var stepEmail = document.getElementById("vStepEmail");
+      var stepCode = document.getElementById("vStepCode");
+      var stepDone = document.getElementById("vStepDone");
+      var emailIn = document.getElementById("vEmailIn");
+      var errEmail = document.getElementById("vErrorEmail");
+      var sendBtn = document.getElementById("vSendBtn");
+      var mailShow = document.getElementById("vMailShow");
+      var otpInputs = Array.prototype.slice.call(document.querySelectorAll("#vOtpRow .otp-in"));
+      var errCode = document.getElementById("vErrorCode");
+      var verifyBtn = document.getElementById("vVerifyBtn");
+      var resendBtn = document.getElementById("vResendBtn");
+      var wrongBtn = document.getElementById("vWrongBtn");
+      var countdown = document.getElementById("vCountdown");
+      var mailContact = document.getElementById("vMailContact");
+      var doneText = document.getElementById("vDoneText");
+
+      function store(key, val) { try { sessionStorage.setItem(key, val); } catch (e) {} }
+      function read(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
+      function forget(key) { try { sessionStorage.removeItem(key); } catch (e) {} }
+
+      function show(step) {
+        stepEmail.classList.toggle("active", step === "email");
+        stepCode.classList.toggle("active", step === "code");
+        stepDone.classList.toggle("active", step === "done");
+        if (step === "code") {
+          title.textContent = "Enter the code";
+          otpInputs[0].focus();
+        } else if (step === "done") {
+          title.textContent = "All set";
+        } else {
+          title.textContent = "Verify your email";
+        }
+      }
+
+      function startCountdown() {
+        if (timerId) clearInterval(timerId);
+        remaining = 30;
+        resendBtn.disabled = true;
+        countdown.textContent = "(resend available in 30s)";
+        timerId = setInterval(tick, 1000);
+      }
+
+      function openOtp(emailAddr) {
+        email = emailAddr;
+        mailShow.textContent = email;
+        mailContact.textContent = email;
+        store("qk_pending_verify", email);
+        show("code");
+        startCountdown();
+        errCode.textContent = "";
+        errCode.style.color = "";
+        otpInputs.forEach(function (i) { i.value = ""; });
+      }
+
+      function tick() {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(timerId);
+          resendBtn.disabled = false;
+          countdown.textContent = "";
+        } else {
+          countdown.textContent = "(resend available in " + remaining + "s)";
+        }
+      }
+
+      function friendlySendError(addr, err) {
+        var m = (err && err.message) || "";
+        if (/rate|limit|wait|too many|interval|try again later/i.test(m)) {
+          return "Please wait a minute before requesting another code for " + addr + ".";
+        }
+        return "We couldn't send a code to " + addr + ". Check the address (and your spam folder), then try again.";
+      }
+
+      function dispatchCode(addr, onOk) {
+        var p;
+        try { p = api.client.auth.resendVerificationEmail({ email: addr }); }
+        catch (e) { return Promise.resolve({ ok: false, error: { message: String((e && e.message) || e) } }); }
+        return Promise.resolve(p).then(function (r) {
+          if (r && r.error) return { ok: false, error: r.error };
+          if (onOk) onOk();
+          return { ok: true };
+        }).catch(function (e) {
+          return { ok: false, error: { message: String((e && e.message) || e) } };
+        });
+      }
+
+      /* The code screen is only shown AFTER the backend confirms the
+         code was actually dispatched — never claim "check your email"
+         before that. On failure we stay on the email step with a
+         clear error. */
+      function requestCode(addr) {
+        errEmail.textContent = "Sending your verification code…";
+        errEmail.style.color = "";
+        sendBtn.disabled = true;
+        return dispatchCode(addr, function () {
+          openOtp(addr);
+          errCode.style.color = "#1e7a46";
+          errCode.textContent = "A fresh code is on its way — check your inbox.";
+        }).then(function (res) {
+          sendBtn.disabled = false;
+          if (!res.ok) errEmail.textContent = friendlySendError(addr, res.error);
+          return res;
+        });
+      }
+
+      function resend() {
+        if (!email) return;
+        errCode.textContent = "";
+        errCode.style.color = "";
+        resendBtn.disabled = true;
+        dispatchCode(email, function () {
+          startCountdown();
+          errCode.style.color = "#1e7a46";
+          errCode.textContent = "A fresh code is on its way — check your inbox.";
+        }).then(function (res) {
+          if (!res.ok) {
+            errCode.textContent = friendlySendError(email, res.error);
+            if (remaining <= 0) resendBtn.disabled = false;
+          }
+        });
+      }
+
+      function verify() {
+        var code = otpInputs.map(function (i) { return i.value.trim(); }).join("");
+        if (code.length !== 6) {
+          errCode.textContent = "Please enter all 6 digits.";
+          errCode.style.color = "";
+          return;
+        }
+        errCode.textContent = "Verifying…";
+        errCode.style.color = "";
+        api.verifyEmail(email, code).then(function (r) {
+          if (r && r.error) {
+            errCode.textContent = r.error.message || "Invalid or expired code. Resend for a fresh one.";
+            otpInputs.forEach(function (i) { i.classList.add("bad"); });
+            return;
+          }
+          var pending = read("qk_pending_signup");
+          if (pending) {
+            try {
+              var p = JSON.parse(pending);
+              api.setProfile({ name: p.name || "", phone: p.phone || "", address: p.address || "" });
+            } catch (e) {}
+            forget("qk_pending_signup");
+          }
+          forget("qk_pending_verify");
+          if (timerId) clearInterval(timerId);
+          show("done");
+          var u = api.user;
+          doneText.textContent = u && u.name ? u.name + ", your email is verified. Welcome to BANGLAbite!" : "Your email is verified. Welcome to BANGLAbite!";
+        });
+      }
+
+      function setBad(clear) {
+        otpInputs.forEach(function (i) { i.classList.toggle("bad", !!clear); });
+      }
+
+      otpInputs.forEach(function (inp, idx) {
+        inp.addEventListener("input", function () {
+          var v = inp.value.replace(/\D/g, "");
+          inp.value = v.slice(0, 1);
+          if (v) {
+            if (idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+            else otpInputs[idx].blur();
+          }
+          setBad(false);
+        });
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Backspace" && !inp.value && idx > 0) otpInputs[idx - 1].focus();
+          if (e.key === "Enter") { e.preventDefault(); verify(); }
+        });
+      });
+
+      otpInputs[otpInputs.length - 1].addEventListener("paste", function (e) {
+        var txt = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+        if (!txt) return;
+        e.preventDefault();
+        otpInputs.forEach(function (i, idx) { i.value = txt[idx] || ""; });
+        if (txt.length === 6) {
+          otpInputs[5].blur();
+          verify();
+        } else {
+          otpInputs[Math.min(txt.length, 5)].focus();
+        }
+      });
+
+      sendBtn.addEventListener("click", function () {
+        var addr = emailIn.value.trim().toLowerCase();
+        if (!api.isValidEmail || !api.isValidEmail(addr)) {
+          errEmail.textContent = "Please enter a valid email address (e.g. name@gmail.com).";
+          emailIn.setAttribute("aria-invalid", "true");
+          emailIn.focus();
+          return;
+        }
+        emailIn.removeAttribute("aria-invalid");
+        requestCode(addr);
+      });
+
+      verifyBtn.addEventListener("click", verify);
+      resendBtn.addEventListener("click", resend);
+      if (wrongBtn) wrongBtn.addEventListener("click", function () {
+        if (timerId) clearInterval(timerId);
+        timerId = null;
+        show("email");
+        emailIn.value = email;
+        errEmail.textContent = "";
+        errCode.textContent = "";
+        emailIn.focus();
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        api.ready.then(function () {
+          var u = api.user;
+          var qs = new URLSearchParams(location.search).get("email");
+          var qsEmail = qs ? qs.trim().toLowerCase() : "";
+          var stored = read("qk_pending_verify");
+
+          if (u && u.email && !stored) {
+            show("done");
+            return;
+          }
+          if (qsEmail && api.isValidEmail && api.isValidEmail(qsEmail)) {
+            emailIn.value = qsEmail;
+            requestCode(qsEmail);
+            return;
+          }
+          if (qsEmail) {
+            emailIn.value = qsEmail;
+            show("email");
+            errEmail.textContent = "Please enter a valid email address (e.g. name@gmail.com).";
+            emailIn.setAttribute("aria-invalid", "true");
+            return;
+          }
+          if (stored && api.isValidEmail && api.isValidEmail(stored)) {
+            emailIn.value = stored;
+            requestCode(stored);
+            return;
+          }
+          show("email");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

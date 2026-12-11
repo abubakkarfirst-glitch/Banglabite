@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — BANGLAbite</title>
+  <meta name="description" content="Review your BANGLAbite order, choose a delivery zone inside or outside Dhaka, pick a payment method and place your order.">
+  <meta name="theme-color" content="#0a0b0a">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/logo33.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=112">
+  <style>
+    .checkout-wrap { max-width: 1080px; margin: 0 auto; padding: 96px 20px 64px; }
+    .checkout-head { margin-bottom: 28px; }
+    .checkout-head h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 6px; color: var(--ink-soft); }
+    .checkout-head p { color: var(--ink-dim); margin: 0; font-size: 15px; }
+    .checkout-layout { display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; }
+    @media (max-width: 900px) { .checkout-layout { grid-template-columns: 1fr; } .checkout-wrap { padding-top: 80px; } .checkout-summary-sticky { position: static !important; } }
+    .chk-card {
+      background: var(--paper); border: 1px solid var(--line-light); border-radius: var(--radius-lg, 14px);
+      box-shadow: 0 10px 30px rgba(23, 20, 16, 0.06);
+      padding: 20px 22px; margin-bottom: 18px;
+    }
+    .chk-card h2 { font-family: var(--font-sans); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 16px; }
+    .chk-field { margin-bottom: 14px; }
+    .chk-field label { display: block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 6px; }
+    .chk-field input, .chk-field textarea {
+      width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+      background: #ffffff; border: 1px solid #dcd0b8; color: var(--ink-soft);
+      font-family: var(--font-sans); font-size: 16px; padding: 0 13px; height: 50px;
+      border-radius: var(--radius-sm, 8px); outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .chk-field textarea { height: 84px; padding: 12px 13px; resize: none; overflow-y: auto; line-height: 1.5; }
+    .chk-field input::placeholder, .chk-field textarea::placeholder { color: rgba(23,20,16,0.38); }
+    .chk-field input:focus, .chk-field textarea:focus { border-color: var(--gold-deep); }
+    .chk-field input.invalid, .chk-pay-ref input.invalid { border-color: #b3261e !important; }
+    .chk-hint { font-size: 12px; color: var(--ink-dim); margin-top: 6px; line-height: 1.45; min-height: 16px; }
+    .chk-hint.ok { color: #1e7a46; } .chk-hint.bad { color: #b3261e; }
+    .chk-trust { font-size: 12px; color: var(--ink-dim); text-align: center; margin-top: 10px; line-height: 1.5; }
+    .chk-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+    .chk-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); cursor: pointer; padding-top: 2px; }
+    .chk-check input { width: 18px; height: 18px; accent-color: var(--gold-deep); cursor: pointer; }
+    .chk-radios { display: grid; gap: 10px; }
+    .chk-radios.chk-pay { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 480px) { .chk-radios.chk-pay { grid-template-columns: 1fr; } }
+    .chk-radio {
+      display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border: 1px solid var(--line-light);
+      border-radius: var(--radius-sm, 8px); cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .chk-radio:hover { border-color: var(--gold-deep); }
+    .chk-radio input { margin-top: 2px; accent-color: var(--gold-deep); cursor: pointer; }
+    .chk-radio b { display: block; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .chk-radio em { display: block; color: var(--ink-dim); font-size: 12.5px; font-style: normal; margin-top: 2px; }
+    .chk-radio.sel { border-color: var(--gold-deep); background: rgba(169, 130, 75, 0.10); }
+    .chk-pay-ref { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-light); }
+    .chk-pay-ref label { display: block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 6px; }
+    .chk-pay-ref input {
+      width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; height: 50px;
+      background: #ffffff; border: 1px solid #dcd0b8; color: var(--ink-soft);
+      font-family: var(--font-sans); font-size: 16px; padding: 0 13px; border-radius: var(--radius-sm, 8px); outline: none;
+    }
+    .chk-pay-ref input:focus { border-color: var(--gold-deep); }
+    .checkout-summary-sticky { position: sticky; top: 90px; }
+    .chk-summary {
+      background: var(--paper); border: 1px solid var(--line-light); border-radius: var(--radius-lg, 14px); padding: 20px 22px;
+      box-shadow: 0 10px 30px rgba(23, 20, 16, 0.06);
+    }
+    .chk-summary h2 { font-family: var(--font-sans); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 16px; }
+    .chk-items { margin-bottom: 16px; }
+    .chk-item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(23, 20, 16, 0.08); font-size: 14px; }
+    .chk-item .chk-it-name { color: var(--ink-soft); }
+    .chk-item .chk-it-name small { display: block; color: var(--ink-dim); font-size: 12px; }
+    .chk-item b { color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+    .chk-lines { margin-top: 4px; }
+    .chk-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; padding: 5px 0; color: var(--ink-dim); }
+    .chk-line small { color: var(--ink-dim); opacity: 0.8; }
+    .chk-line b { color: var(--ink-soft); font-weight: 500; }
+    .chk-line-total { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line-light); font-size: 17px; font-weight: 600; }
+    .chk-line-total span, .chk-line-total b { color: var(--gold-deep); }
+    .chk-place { width: 100%; margin-top: 18px; background: var(--gold-deep); color: #ffffff; border-color: var(--gold-deep); }
+    .chk-place:hover { background: #8f6e3c; border-color: #8f6e3c; color: #ffffff; }
+    .chk-back { width: 100%; margin-top: 10px; background: #ffffff; color: var(--ink-soft); border-color: #d8cbb0; }
+    .chk-back:hover { color: var(--gold-deep); border-color: var(--gold-deep); background: #ffffff; }
+    .chk-gate { text-align: center; padding: 40px 20px; }
+    .chk-gate h2 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 10px; color: var(--ink-soft); }
+    .chk-gate p { color: var(--ink-dim); margin: 0 0 22px; }
+    .checkout-done { max-width: 620px; margin: 0 auto; padding: 40px 0; text-align: center; }
+    .ck-done-ticket {
+      background: var(--paper); border: 1px solid var(--line-light); border-radius: var(--radius-lg, 14px);
+      box-shadow: 0 10px 30px rgba(23, 20, 16, 0.06);
+      padding: 26px; margin-top: 26px; text-align: left;
+    }
+    .ck-done-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line-light); }
+    .ck-done-head b { color: var(--gold-deep); font-size: 15px; }
+    .ck-done-head span { color: var(--ink-dim); font-size: 12px; }
+    .ck-done-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(23, 20, 16, 0.08); font-size: 14px; color: var(--ink-soft); }
+    .ck-done-row small { color: var(--ink-dim); display: block; font-size: 12px; }
+    .ck-done-row b { font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+    .ck-done-total { padding-bottom: 0 !important; border-bottom: none !important; font-size: 17px; font-weight: 600; }
+    .ck-done-total b { color: var(--gold-deep); }
+    .ck-done-cta { display: flex; gap: 10px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+    .ck-done-cta .btn.primary { background: var(--gold-deep); color: #ffffff; border-color: var(--gold-deep); }
+    .ck-done-cta .btn.primary:hover { background: #8f6e3c; border-color: #8f6e3c; color: #ffffff; }
+    .ck-done-cta .btn:not(.primary) { background: #ffffff; color: var(--ink-soft); border-color: #d8cbb0; }
+    .chk-gate .btn.primary, .chk-empty .btn.primary { background: var(--gold-deep); color: #ffffff; border-color: var(--gold-deep); }
+    .chk-gate .btn.primary:hover, .chk-empty .btn.primary:hover { background: #8f6e3c; border-color: #8f6e3c; color: #ffffff; }
+    .checkout-done h2 { color: var(--ink-soft); }
+    .checkout-done p { color: var(--ink-dim) !important; }
+    .chk-err { color: #b3261e; font-size: 13px; margin-top: 10px; min-height: 16px; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="logo"><img class="logo33-lockup" src="assets/logo33.png" alt="BanglaBite — Authentic Bengali Cuisine"><span class="logo-word">BANGLA<span class="logo-word-red">BITE</span></span></a>
+    <div class="nav-card">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <button class="nav-close" id="navClose" type="button" aria-label="Close menu"><span aria-hidden="true">&times;</span></button>
+        <a href="index.html">Home</a>
+        <a href="menu.html#menu-search">Menu</a>
+        <a href="about.html#about-story">About</a>
+        <a href="reviews.html#reviewForm">Reviews</a>
+        <a href="orders.html#ordersList">Track Orders</a>
+      </div>
+      <button class="icon-btn" id="navUserBtn" aria-label="Sign in">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M16 6a4 4 0 0 0-8 0H5l-1 15h16l-1-15h-3zm-6 0a2 2 0 0 1 4 0h-4z"/></svg>
+        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="checkout-wrap">
+
+    <!-- Sign-in gate -->
+    <section class="chk-gate" id="chkGate" style="display:none;">
+      <h2>Sign in to check out</h2>
+      <p>Log in so we can prepay your delivery details and save your order to your account.</p>
+      <button class="btn primary" id="chkGateSignin" type="button">Sign In / Sign Up</button>
+    </section>
+
+    <!-- Empty cart -->
+    <section class="chk-gate" id="chkEmpty" style="display:none;">
+      <h2>Your cart is empty</h2>
+      <p>Add some home-cooked Bengali dishes first, then come back to check out.</p>
+      <a class="btn primary" href="menu.html">Browse the Menu</a>
+    </section>
+
+    <div id="chkLayout" style="display:none;">
+      <header class="checkout-head">
+        <h1>Checkout</h1>
+        <p>Almost there — confirm your delivery details, zone and payment, then place your order.</p>
+      </header>
+
+      <div class="checkout-layout">
+        <section class="checkout-left">
+
+          <div class="chk-card">
+            <h2>1 · Delivery details</h2>
+            <div class="chk-grid">
+              <div class="chk-field"><label for="chkName">Full name</label><input id="chkName" type="text" autocomplete="name" maxlength="20" placeholder="Your name"></div>
+              <div class="chk-field"><label for="chkPhone">Phone *</label><input id="chkPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="11" aria-describedby="chkPhoneHint" placeholder="017XXXXXXXX"><div class="chk-hint" id="chkPhoneHint">11-digit Bangladeshi mobile number (013–019). We’ll call or WhatsApp this number about your delivery.</div></div>
+            </div>
+            <div class="chk-field"><label for="chkAddress">Delivery address</label><textarea id="chkAddress" rows="2" maxlength="150" placeholder="House, road, area"></textarea></div>
+            <div class="chk-grid">
+              <div class="chk-field"><label for="chkFloor">Floor</label><input id="chkFloor" type="text" maxlength="30" autocomplete="off" placeholder="e.g. 3rd / Ground"></div>
+              <div class="chk-field"><label for="chkApartment">Apartment / Suite</label><input id="chkApartment" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Flat B5"></div>
+            </div>
+            <label class="chk-check"><input id="chkLeaveDoor" type="checkbox"> Leave the order at the door</label>
+            <div class="chk-field"><label for="chkInstructions">Special cooking instructions (optional)</label><textarea id="chkInstructions" rows="2" maxlength="40" placeholder="e.g. less spicy, no onion…"></textarea></div>
+          </div>
+
+          <div class="chk-card">
+            <h2>2 · Delivery zone</h2>
+            <div class="chk-radios" id="chkZones">
+              <label class="chk-radio"><input type="radio" name="chkZone" id="zoneIn" value="inside_dhaka" checked><span><b>Inside Dhaka</b><em>+ ৳100 delivery fee</em></span></label>
+              <label class="chk-radio"><input type="radio" name="chkZone" id="zoneOut" value="outside_dhaka"><span><b>Outside Dhaka</b><em>+ ৳200 delivery fee</em></span></label>
+            </div>
+          </div>
+
+          <div class="chk-card">
+            <h2>3 · Payment method</h2>
+            <div class="chk-radios chk-pay" id="chkPay">
+              <label class="chk-radio"><input type="radio" name="chkPay" value="cod" checked><span><b>Cash on Delivery</b><em>Pay when your food arrives</em></span></label>
+              <label class="chk-radio"><input type="radio" name="chkPay" value="bkash"><span><b>bKash</b><em>Send Money to 01600000000</em></span></label>
+              <label class="chk-radio"><input type="radio" name="chkPay" value="nagad"><span><b>Nagad</b><em>Send Money to 01600000000</em></span></label>
+              <label class="chk-radio"><input type="radio" name="chkPay" value="card"><span><b>Bank Card / Tap</b><em>Pay on delivery with card</em></span></label>
+            </div>
+            <div class="chk-pay-ref" id="chkPayRef" style="display:none;">
+              <label for="chkPayRefIn">Your bKash / Nagad number</label>
+              <input id="chkPayRefIn" type="tel" inputmode="tel" maxlength="11" autocomplete="tel" placeholder="017XXXXXXXX">
+              <div class="chk-hint">11-digit Bangladeshi mobile number (013–019).</div>
+            </div>
+          </div>
+
+        </section>
+
+        <aside class="checkout-summary-sticky">
+          <div class="chk-summary">
+            <h2>Order summary</h2>
+            <div id="chkItems" class="chk-items"></div>
+            <div class="chk-promo" id="chkPromo">
+              <label for="chkPromoCode">Promo code</label>
+              <div class="chk-promo-row">
+                <input id="chkPromoCode" type="text" placeholder="Enter Promo Code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <button class="btn chk-promo-apply" id="chkPromoApply" type="button">Apply Code</button>
+              </div>
+              <div class="chk-promo-msg" id="chkPromoMsg" role="status" aria-live="polite"></div>
+              <button class="chk-promo-remove" id="chkPromoRemove" type="button" hidden>Remove FIRSTORDER</button>
+            </div>
+            <div class="chk-lines">
+              <div class="chk-line"><span>Subtotal</span><b id="chkSubtotal">৳0</b></div>
+              <div class="chk-line chk-discount-line" id="chkDiscountLine" style="display:none;"><span>First-order discount <small id="chkDiscountCode">(FIRSTORDER −20%)</small></span><b id="chkDiscount">−৳0</b></div>
+              <div class="chk-line"><span>Delivery <small id="chkZoneName">(Inside Dhaka)</small></span><b id="chkDelivery">৳100</b></div>
+              <div class="chk-line chk-line-total"><span>Total</span><b id="chkTotal">৳0</b></div>
+            </div>
+            <div class="chk-err" id="chkErr" role="alert"></div>
+            <button class="btn primary chk-place" id="chkPlace" type="button">Place Order</button>
+            <div class="chk-trust">🔒 You’ll confirm before anything is charged · Live order tracking after ordering</div>
+            <a class="btn chk-back" href="menu.html">← Back to menu</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Order placed confirmation -->
+    <section class="checkout-done" id="chkDone" style="display:none;">
+      <div class="verify-tick" style="margin:0 auto 18px;border:2px solid var(--gold-deep);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;">
+        <svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:var(--gold-deep);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2 style="font-size:clamp(24px,4vw,34px);margin:0 0 10px;">Order confirmed</h2>
+      <p style="color:var(--cream-dim);margin:0 0 4px;">Thanks! Your home chef has been notified and will start cooking soon.</p>
+      <div class="ck-done-ticket" id="chkDoneTicket"></div>
+      <div class="ck-done-cta">
+        <a class="btn primary" href="orders.html">Track My Order</a>
+        <a class="btn" href="menu.html">Browse the Menu</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer demo-footer">
+    <div class="demo-foot-grid">
+      <div class="demo-foot-col">
+        <div class="demo-foot-brand demo-foot-brand11"><img class="logo33-foot" src="assets/logo33.png" alt="BanglaBite — Authentic Bengali Cuisine"></div>
+        <p>Home-cooked Bengali food, cooked by neighborhood home chefs and delivered fresh to your door in Dhaka.</p>
+        <div class="demo-foot-socials">
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.6 22H3.4l7.3-8.3L2.7 2H9l4.4 5.9L18.9 2zm-1.1 18h1.7L7.9 3.7H6L17.8 20z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V14h2.7v8h3.2z"/></svg></a>
+    </div>
+      </div>
+      <div class="demo-foot-col">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Our Menu</a>
+        <a href="about.html">About Us</a>
+        <a href="orders.html#ordersList">Track Orders</a>
+      </div>
+      <div class="demo-foot-col">
+        <h3>Contact Us</h3>
+        <p>Dhaka, Bangladesh</p>
+        <p>+880 1789-703668</p>
+        <p>Inside Dhaka delivery ৳ 100</p>
+        <p>Outside Dhaka delivery ৳ 200</p>
+        <p>Delivery in 45–60 minutes</p>
+      </div>
+    </div>
+    <div class="demo-foot-bottom">© 2026 BANGLAbite. All rights reserved. · <a href="admin.html">Staff</a></div>
+  </footer>
+
+  <script src="js/config.js?v=27"></script>
+  <script src="js/insforge.bundle.js?v=27"></script>
+  <script src="js/api.js?v=45"></script>
+  <script src="js/chatbot.js?v=39"></script>
+  <script src="js/main.js?v=30"></script>
+  <script src="js/auth-cart.js?v=43"></script>
+  <script src="js/checkout.js?v=8"></script>
+</body>
+</html>

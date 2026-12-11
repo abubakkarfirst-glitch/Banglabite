@@ -1,0 +1,23 @@
+{
+  "name": "BANGLAbite",
+  "short_name": "BANGLAbite",
+  "description": "Home-cooked Bengali food, delivered fresh to your door.",
+  "lang": "en",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0b0a",
+  "theme_color": "#0a0b0a",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
